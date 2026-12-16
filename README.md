@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/images/banner.jpg" alt="قصابی عمو فرید با یخچال محصولات، گربهٔ روی پیشخوان و تابلوی خرید" width="100%">
+<a href="https://farid-shop-iota.vercel.app/"><img src="docs/images/banner.jpg" alt="قصابی عمو فرید با یخچال محصولات، گربهٔ روی پیشخوان و تابلوی خرید" width="100%"></a>
 
 # قصابی عمو فرید
 
 **Farid Shop · Interactive Persian storefront**
 
-[راهنمای اجرا](#run) · [گزارش مشکل](https://github.com/mjpt1/farid-shop/issues/new/choose) · [مشارکت](CONTRIBUTING.md)
+**[اجرای آنلاین فروشگاه](https://farid-shop-iota.vercel.app/)** · [راهنمای اجرا](#run) · [گزارش مشکل](https://github.com/mjpt1/farid-shop/issues/new/choose) · [مشارکت](CONTRIBUTING.md)
 
 </div>
 
