@@ -52,7 +52,7 @@ h1{top:7.8vw;left:0;font-size:7.2vw}
 .board{background:#272322;border:6px ridge #ac6136;border-radius:10px;padding:12px}#items{padding:16px 0}.line button{width:2em;height:2em}.order{font-size:18px}
 }
 </style><link rel="stylesheet" href="scene.css">
-<main><div class="scene">
+<main><nav><button id="browse">همهٔ محصولات</button><button id="manage">مدیریت <b id="badge"></b></button><button id="qr">کد QR</button><span>نسخهٔ آزمایشی</span></nav><div class="scene">
 <div class="stage">
 <svg viewBox="0 0 1672 941" aria-hidden="true">
 <defs>
@@ -61,7 +61,22 @@ h1{top:7.8vw;left:0;font-size:7.2vw}
 <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="0%">
  <stop stop-color="#b78c74"/><stop offset=".24" stop-color="#ffe9ce"/><stop offset=".45" stop-color="#c79882"/><stop offset=".6" stop-color="#edcbb7"/><stop offset=".81" stop-color="#af8371"/><stop offset="1" stop-color="#e4c7ba"/>
 </linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+<mask id="portraitMask"><path fill="white" filter="url(#soft)" d="M708 173 H970 V371 L955 409 H745 L705 366Z"/></mask>
 </defs>
+<g mask="url(#portraitMask)">
+ <g id="portrait" opacity="0">
+  <image x="680" y="140" width="320" height="280" href="blink.webp"/>
+  <image id="focused" x="680" y="140" width="320" height="280" href="down.webp"/>
+ </g>
+</g>
+<g id="mouth" transform="translate(875 304) rotate(-15)">
+ <g id="lips" opacity="0">
+  <path fill="#591613" stroke="#9c432d" stroke-width="1.2" d="M-17 0 Q0 3 17 0 Q1 26 -17 0"/>
+  <path fill="#fff2ce" d="M-15 0 Q0 2 15 0 Q0 8 -15 0"/>
+  <path fill="#ec7860" d="M-8 9 Q0 5 9 9 Q0 15 -8 9"/>
+ </g>
+</g>
 <image href="shop.webp" width="1672" height="941" clip-path="url(#sleeve)"/>
 <g id="cuts" direction="ltr"></g><g id="arm"><image href="shop.webp" width="1672" height="941" clip-path="url(#hand)"/>
 <path fill="#936b5b" d="M825 656 L918.5 661 L915 681 L823 666Z"/>
@@ -83,17 +98,22 @@ h1{top:7.8vw;left:0;font-size:7.2vw}
 <div class="sum">وزن کل <b id="weight"></b></div><div class="sum">جمع کل <b id="total"></b></div></section>
 <button class="order">ثبت سفارش</button>
 </div></main>
-<dialog><h2 id="title">فاکتور خرید</h2><div id="bill"></div><small>این سفارش آزمایشی است و برای فروشگاه ارسال نمی‌شود.</small><button class="primary">تأیید سفارش آزمایشی</button><button id="close">بازگشت</button></dialog>
+<dialog><button id="dismiss" aria-label="بستن" onclick="modal.close()">×</button><h2 id="title">فاکتور خرید</h2><div id="bill"></div><button class="primary">تأیید سفارش آزمایشی</button><button id="close">بازگشت</button></dialog>
 <script>
-const $=s=>document.querySelector(s), products=['راسته گوساله','دنده گوسفندی','چرخ‌کرده','سینه مرغ'], rates=[980000,1250000,760000,280000], num=n=>n.toLocaleString('fa-IR'), money=n=>num(n)+' تومان', grams=n=>n>=1000?num(n/1000)+' کیلو':num(n)+' گرم'
+const $=s=>document.querySelector(s), initialNames=['راسته گوساله','دنده گوسفندی','چرخ‌کرده','سینه مرغ'], initialPrices=[980000,1250000,760000,280000], num=n=>n.toLocaleString('fa-IR'), money=n=>num(n)+' تومان', grams=n=>n>=1000?num(n/1000)+' کیلو':num(n)+' گرم'
+const categories=['مرغ','گوشت','جوجه زعفرانی','جوجه مزه‌دار','شنیسل','محصولات آماده']
+const defaults=[...initialNames,'جوجه زعفرانی','جوجه فلفلی','شنیسل مرغ','برگر گوشت'].map((name,id)=>({name,id,price:[...initialPrices,350000,320000,365000,620000][id],category:[1,1,1,0,2,3,4,5][id],active:true}))
+const store=JSON.parse(localStorage.getItem('faridSettings')||'null')||{goods:defaults,zones:[{name:'مرکز شهر',fee:35000},{name:'غرب شهر',fee:55000}]}
+const products=[], rates=[]
 let cart=JSON.parse(localStorage.farid||'[0,0,0,0]'),step=500,timer
-const icon=i=>'<i style="--pos:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>'
+const sheet=i=>store.goods[i].id<4?'food.webp':'prepared.webp'
+const icon=i=>'<i style="background-image:url('+sheet(i)+');--pos:'+store.goods[i].id%2*100+'% '+Math.floor(store.goods[i].id%4/2)*100+'%"></i>'
 function talk(msg){
- const t=$('#talk'); t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2700)
+ speak(msg);const t=$('#talk'); t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2700)
 }
 function render(){
  localStorage.farid=JSON.stringify(cart)
- const weight=cart.reduce((a,b)=>a+b),total=cart.reduce((a,b,i)=>a+b*rates[i]/1000,0)
+ const weight=cart.reduce((a,b)=>a+b),total=cart.reduce((a,b,i)=>a+Math.round(b*rates[i]/1000),0)
  $('#weight').textContent=grams(weight);$('#total').textContent=money(total)
  $('#items').innerHTML=cart.map((n,i)=>n?'<div class="line"><button aria-label="افزایش '+products[i]+'" onclick="change('+i+',1)">+</button>'+products[i]+' '+grams(n)+'<button aria-label="کاهش '+products[i]+'" onclick="change('+i+',-1)">−</button></div>':'').join('')||'سبدت خالیه!<br>از یخچال انتخاب کن'
  $('#bag').innerHTML=Array.from({length:Math.min(7,Math.ceil(weight/250))},(_,k)=>icon(cart.findIndex((n,i)=>cart.slice(0,i+1).reduce((a,b)=>a+b)>k*weight/Math.min(7,Math.ceil(weight/250))))).join('')
@@ -102,11 +122,8 @@ function render(){
 }
 for(const n of [250,500,1000]){
  const btn=document.createElement('button');btn.textContent=grams(n);btn.setAttribute('aria-pressed',step===n)
- btn.onclick=()=>{step=n;$('.weights [aria-pressed=true]').setAttribute('aria-pressed',false);btn.setAttribute('aria-pressed',true)}
+ btn.onclick=()=>{step=n;$('#custom').textContent='وزن دلخواه';$('.weights [aria-pressed=true]')?.setAttribute('aria-pressed',false);btn.setAttribute('aria-pressed',true)}
  $('.weights').append(btn)
 }
-products.forEach((p,i)=>{
- const btn=document.createElement('button');btn.className='product';btn.innerHTML=icon(i)+'<span>'+p+'<small>کیلویی '+num(rates[i])+'</small></span>';btn.onclick=()=>change(i,1);$('.shelf').append(btn)
-})
 const modal=$('dialog')
-</script><script src="motion.js"></script><script src="scene.js"></script></html>
+</script><script src="face.js"></script><script src="motion.js"></script><script src="scene.js"></script></html>

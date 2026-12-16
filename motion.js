@@ -2,24 +2,24 @@ const queue=[]
 let pendingView=null
 const cat=$('#cat'),arm=$('#arm'),cuts=$('#cuts')
 cat.onclick=()=>{
- talk('پیشی خوابش برده…')
+ say('cat')
  if(!reduced.matches)cat.animate([{transform:'none'},{transform:'rotate(-4deg) translateY(-6%)'},{transform:'rotate(2deg)'},{transform:'none'}],{duration:670,easing:'ease-in-out'})
 }
 function change(i,d){
  if(d<0){
   cart[i]=Math.max(0,cart[i]-step)
   render()
-  talk('مقدار '+products[i]+' کم شد.')
+  say('less',products[i]);return
   return
  }
  queue.push({i,amount:step})
  if(queue.length===1)prepare()
- else talk(num(queue.length-1)+' انتخاب در صف آماده‌سازی')
+ else say('next',num(queue.length-1)+' قلم')
 }
 async function prepare(){
  while(queue.length){
   const {i,amount}=queue[0]
-  talk(grams(amount)+' '+products[i]+'؟ چشم، الان آماده می‌کنم!')
+  say('start',grams(amount)+' '+products[i])
   if(!reduced.matches){
    if($('.stage').getBoundingClientRect().bottom<innerHeight*.45)window.scrollTo({top:0,behavior:'smooth'})
    await sequence(i)
@@ -28,17 +28,17 @@ async function prepare(){
   render()
   queue.shift()
   if(!reduced.matches)$('#bag').animate([{transform:'none'},{transform:'translateY(3%) scale(1.07,.94)'},{transform:'scale(.98,1.03)'},{transform:'none'}],{duration:360})
-  talk(grams(amount)+' '+products[i]+' گذاشتم تو کیسه. دیگه چی بدم؟')
+  if(!queue.length)say('done',grams(amount)+' '+products[i])
  }
  if(pendingView){const view=pendingView;pendingView=null;show(view)}
 }
 function sequence(i){
  // Each viewport shows one contiguous section of the selected product.
- const x=i%2*320,y=Math.floor(i/2)*320
+ const id=store.goods[i].id,x=id%2*320,y=Math.floor(id%4/2)*320
  cuts.innerHTML=Array.from({length:4},(_,k)=>
-  '<g><svg width="52" height="111" viewBox="'+(x+80*k)+' '+y+' 80 320" preserveAspectRatio="none"><image href="food.webp" width="640" height="640"/></svg></g>').join('')
+  '<g><svg width="52" height="111" viewBox="'+(x+80*k)+' '+y+' 80 320" preserveAspectRatio="none"><image href="'+sheet(i)+'" width="640" height="640"/></svg></g>').join('')
  const parts=[...cuts.children]
- const shelf=document.querySelectorAll('.product i')[i].getBoundingClientRect()
+ const shelf=($('.product[data-i="'+i+'"] i')||$('.shelf')).getBoundingClientRect()
  const stage=$('.stage').getBoundingClientRect(),unit=1672/stage.width
  const sx=(shelf.left+shelf.width/2-stage.left)*unit,sy=(shelf.top+shelf.height/2-stage.top)*unit
  // Time, elbow angle, lateral reach, lift. Slow windup, quick contact and short recoil.
@@ -49,6 +49,7 @@ function sequence(i){
   const start=performance.now()
   function tick(now){
    const t=now-start
+   look(t)
    if(t>=2250){cuts.replaceChildren();arm.style.transform='';resolve();return}
    const j=poses.findIndex(p=>p[0]>t)
    if(j>0){

@@ -38,3 +38,58 @@ dialog[open]{animation:pop .22s}
  .stage{clip-path:inset(0 0 11% 0)}
  .weights{position:relative;z-index:1}
 }
+nav{display:flex;align-items:center;gap:12px;background:#32150f;border-bottom:2px solid #bb773c;padding:8px 3%;font-size:clamp(13px,1.2vw,17px)}
+nav span{margin-right:auto;color:#ffd497;font-size:.86em}
+nav button,.tabs button{border-radius:10px;padding:6px 16px;border:1px solid #bc8046}
+nav button:first-child,.tabs [aria-pressed=true]{background:#ffda96;color:#481e13}
+#badge:not(:empty){background:#c62a20;padding:0 6px;border-radius:1em}
+main{width:min(100%,calc(177svh - 106px))}
+#items{overflow:auto;min-height:0;align-content:safe center}
+#items .line{gap:.3em}
+#items button{flex-shrink:0}
+.product span{overflow-wrap:anywhere}
+.weights{width:68%;left:16%}
+.weights button{padding-inline:1em}
+dialog{max-height:90svh;overscroll-behavior:contain}
+dialog.wide{width:min(96%,840px)}
+dialog button{margin:.3em}
+dialog .line{gap:12px;margin:7px 0;font-size:.92em}
+dialog .line b{flex-shrink:0}
+dialog article{border-bottom:1px dashed #b8875e;padding:14px;overflow-wrap:anywhere}
+dialog label{display:block;text-align:right;font-size:.89em;margin:.5em 0}
+input,select,textarea{background:#fffdf8;border:1px solid #c29975;color:#481e13;padding:8px 10px;border-radius:9px;font:inherit;display:block;width:100%;min-width:0}
+input[type=checkbox]{width:auto;display:inline}
+#totals{background:#ffe3b2;padding:6px 12px;border-radius:10px;margin-bottom:1em}
+#delivery small,.link,dialog a{color:#96251d}
+.link{text-decoration:underline;text-underline-offset:4px}
+#quantity{display:inline;width:115px;margin-inline:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:#fffaf0;padding:10px 4px;border:1px solid #dfc3a4;border-radius:14px;margin:0;font-size:.95em;overflow-wrap:anywhere}
+.tile i{width:70%;margin:auto}
+.tile small{margin:.5em 0}
+.tile span{display:block;background:#8b251d;color:#fff4d6;border-radius:9px;padding:.4em;font-size:.9em}
+.tabs button{font-size:.85em;padding:6px 10px}
+fieldset{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr .7fr;align-items:center;gap:8px;border:0;border-bottom:1px dashed #c29975;min-inline-size:0;padding:.4em}
+fieldset label{min-width:0}
+fieldset input,fieldset select{padding:6px}
+fieldset:has(button){grid-template-columns:1fr 1fr auto}
+#feedback{color:#28653b}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+ main{width:100%}
+ nav{gap:5px;font-size:3.3vw}
+ nav button{padding:7px}
+ .weights{width:100%;font-size:3.08vw}
+ .weights button{padding:.6em}
+ dialog{padding:12px}
+ .grid,fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs button{padding:5px 7px}
+ #items{max-height:42vh}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+ .weights{left:auto;top:auto}
+}
+#custom[aria-pressed=true]{background:#ffdc98;color:#56200e}
+#items .line{overflow-wrap:anywhere}
+#badge:not(:empty)::before{content:"جدید "}
+#dismiss{position:sticky;top:0;float:left;background:#8a261e;color:white;border-radius:50%;width:32px;height:32px;line-height:1;font-size:22px;z-index:2;margin:0}
+dialog h2{padding-inline:35px}
