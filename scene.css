@@ -93,3 +93,18 @@ fieldset:has(button){grid-template-columns:1fr 1fr auto}
 #badge:not(:empty)::before{content:"جدید "}
 #dismiss{position:sticky;top:0;float:left;background:#8a261e;color:white;border-radius:50%;width:32px;height:32px;line-height:1;font-size:22px;z-index:2;margin:0}
 dialog h2{padding-inline:35px}
+#pager:not([hidden]){display:flex;align-items:center;justify-content:space-between;position:absolute;top:69%;left:9.5%;width:15%;font-size:1.08cqw;background:#43130eeb;border:1px solid #e4a568;border-radius:1em;box-shadow:0 2px 5px #16050477}
+#pager button{color:#ffeab1;width:30%;font-size:1.35em;line-height:1.6}
+.shelf{touch-action:pan-y}
+#sound{min-width:6.2em}
+#talk small{margin:.25em auto 0}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+ #pager:not([hidden]){position:static;width:100%;font-size:15px}
+ #pager button{line-height:2}
+ nav{gap:4px;padding:7px 2%;font-size:3.2vw}
+ nav button{padding:6px 5px}
+ nav span{font-size:0}
+ nav span:before{content:"آزمایشی";font-size:2.55vw}
+ #sound{min-width:5em}
+}
+#pager span{direction:rtl;unicode-bidi:isolate}

@@ -6,18 +6,46 @@ function saveOrders(){
  const n=orders.filter(o=>!o.seen).length
  $('#badge').textContent=n?num(n):''
 }
-function refresh(){
- $('.shelf').replaceChildren()
- store.goods.forEach((g,i)=>{
-  products[i]=esc(g.name); rates[i]=g.price
-  cart[i]=g.active?(cart[i]||0):0
-  if(!g.active||$('.shelf').childElementCount>=4)return
+let shelfPage=0
+function fridge(page){
+ const active=store.goods.flatMap((g,i)=>g.active?[i]:[])
+ const count=Math.max(1,Math.ceil(active.length/4))
+ shelfPage=(page+count)%count
+ $('#pager').hidden=count===1
+ $('#pager span').textContent=num(shelfPage+1)+' از '+num(count)
+ const shelf=$('.shelf')
+ shelf.replaceChildren()
+ active.slice(shelfPage*4,shelfPage*4+4).forEach(i=>{
+  const g=store.goods[i]
   const btn=document.createElement('button')
   btn.className='product';btn.dataset.i=i
   btn.innerHTML=icon(i)+'<span>'+products[i]+'<small>کیلویی '+num(g.price)+'</small></span>'
   btn.onclick=()=>change(i,1)
-  $('.shelf').append(btn)
+  shelf.append(btn)
  })
+ if(!active.length)shelf.textContent='محصولی موجود نیست'
+ if(!reduced.matches)shelf.animate([{opacity:.35,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200})
+}
+$('#prevPage').onclick=()=>fridge(shelfPage-1)
+$('#nextPage').onclick=()=>fridge(shelfPage+1)
+let touchStart
+$('.shelf').addEventListener('touchstart',e=>{touchStart=e.touches[0]},{passive:true})
+$('.shelf').addEventListener('touchend',e=>{
+ if(!touchStart||$('#pager').hidden)return
+ const dx=e.changedTouches[0].clientX-touchStart.clientX
+ const dy=e.changedTouches[0].clientY-touchStart.clientY
+ if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)){
+  e.preventDefault()
+  fridge(shelfPage+(dx<0?1:-1))
+ }
+ touchStart=null
+},{passive:false})
+function refresh(){
+ store.goods.forEach((g,i)=>{
+  products[i]=esc(g.name); rates[i]=g.price
+  cart[i]=g.active?(cart[i]||0):0
+ })
+ fridge(shelfPage)
  render()
 }
 function panel(title,html,action,fn,wide=false){
@@ -137,7 +165,8 @@ function admin(tab=0){
 $('#qr').onclick=()=>panel('کد فروشگاه','<img width="220" style="max-width:100%" src="farid-qr.png" alt="کد ورود به فروشگاه"><p>برای چاپ روی تراکت، نسخهٔ برداری را دریافت کنید.</p><p><a download href="farid-qr.svg">دانلود SVG</a> · <a download href="farid-qr.png">دانلود PNG</a></p>')
 $('#browse').onclick=()=>catalog()
 $('#manage').onclick=()=>admin(orders.some(o=>!o.seen)?2:0)
-$('#hello').onclick=()=>say('chat')
+let greeted=false
+$('#hello').onclick=()=>{say(greeted?'chat':'hello');greeted=true}
 $('#scale').onclick=()=>show('scale')
 $('#openBag').onclick=()=>show('cart')
 $('.board').onclick=e=>{if(!e.target.closest('.line button'))show('cart')}
@@ -156,4 +185,4 @@ window.addEventListener('storage',e=>{
   if(n)say('notice')
  }
 })
-setTimeout(()=>{if(!modal.open&&!cart.some(Boolean)&&!timer)say('hello')},900)
+setTimeout(()=>{if(!modal.open&&!cart.some(Boolean)&&!timer)talk('سلام! برای شنیدن صدام روی من بزن.')},900)

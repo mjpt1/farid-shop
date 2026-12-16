@@ -9,7 +9,7 @@ function change(i,d){
  if(d<0){
   cart[i]=Math.max(0,cart[i]-step)
   render()
-  say('less',products[i]);return
+  say('less',store.goods[i].name)
   return
  }
  queue.push({i,amount:step})
@@ -19,7 +19,7 @@ function change(i,d){
 async function prepare(){
  while(queue.length){
   const {i,amount}=queue[0]
-  say('start',grams(amount)+' '+products[i])
+  say('start',grams(amount)+' '+store.goods[i].name)
   if(!reduced.matches){
    if($('.stage').getBoundingClientRect().bottom<innerHeight*.45)window.scrollTo({top:0,behavior:'smooth'})
    await sequence(i)
@@ -28,7 +28,7 @@ async function prepare(){
   render()
   queue.shift()
   if(!reduced.matches)$('#bag').animate([{transform:'none'},{transform:'translateY(3%) scale(1.07,.94)'},{transform:'scale(.98,1.03)'},{transform:'none'}],{duration:360})
-  if(!queue.length)say('done',grams(amount)+' '+products[i])
+  if(!queue.length)say('done',grams(amount)+' '+store.goods[i].name)
  }
  if(pendingView){const view=pendingView;pendingView=null;show(view)}
 }

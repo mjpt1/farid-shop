@@ -17,3 +17,7 @@
 !down.webp
 !farid-qr.svg
 !farid-qr.png
+!tiles.webp
+!voice/
+!voice/*.mp3
+!voice/levels.js

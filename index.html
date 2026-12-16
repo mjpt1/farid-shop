@@ -52,7 +52,7 @@ h1{top:7.8vw;left:0;font-size:7.2vw}
 .board{background:#272322;border:6px ridge #ac6136;border-radius:10px;padding:12px}#items{padding:16px 0}.line button{width:2em;height:2em}.order{font-size:18px}
 }
 </style><link rel="stylesheet" href="scene.css">
-<main><nav><button id="browse">همهٔ محصولات</button><button id="manage">مدیریت <b id="badge"></b></button><button id="qr">کد QR</button><span>نسخهٔ آزمایشی</span></nav><div class="scene">
+<main><nav><button id="browse">همهٔ محصولات</button><button id="manage">مدیریت <b id="badge"></b></button><button id="sound" aria-label="صدای عمو فرید"></button><button id="qr">کد QR</button><span>نسخهٔ آزمایشی</span></nav><div class="scene">
 <div class="stage">
 <svg viewBox="0 0 1672 941" aria-hidden="true">
 <defs>
@@ -62,13 +62,16 @@ h1{top:7.8vw;left:0;font-size:7.2vw}
  <stop stop-color="#b78c74"/><stop offset=".24" stop-color="#ffe9ce"/><stop offset=".45" stop-color="#c79882"/><stop offset=".6" stop-color="#edcbb7"/><stop offset=".81" stop-color="#af8371"/><stop offset="1" stop-color="#e4c7ba"/>
 </linearGradient>
 <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
-<mask id="portraitMask"><path fill="white" filter="url(#soft)" d="M708 173 H970 V371 L955 409 H745 L705 366Z"/></mask>
+<mask id="tileWindow"><path fill="white" filter="url(#soft)" d="M706 175H966V350L934 365L906 351L805 352L766 363L706 348Z"/></mask>
+<clipPath id="frontHead"><path d="M755 270 Q751 244 747 230 Q764 197 805 169 Q836 174 865 216 Q900 213 915 250 Q935 274 927 310 L916 340 910 357 939 383 877 402 790 371 785 362 Q751 358 747 340 Q723 320 744 286Z"/></clipPath>
+<clipPath id="middleHead"><path d="M780 222 Q795 184 840 168 Q890 185 900 222 Q923 225 934 260 Q943 277 920 306 L907 347 929 380 884 403 797 368 780 353 779 326 Q748 305 744 270 Q750 231 780 222Z"/></clipPath>
+<clipPath id="loweredHead"><path d="M786 222 Q796 187 850 169 Q893 183 905 222 Q936 225 942 262 Q943 292 923 304 L915 349 932 374 890 410 790 367 780 345 782 322 Q755 310 747 269 Q747 234 786 222Z"/></clipPath>
 </defs>
-<g mask="url(#portraitMask)">
- <g id="portrait" opacity="0">
-  <image x="680" y="140" width="320" height="280" href="blink.webp"/>
-  <image id="focused" x="680" y="140" width="320" height="280" href="down.webp"/>
- </g>
+<image href="tiles.webp" x="680" y="140" width="320" height="280" mask="url(#tileWindow)"/>
+<image id="front" href="counter.webp" width="1672" height="941" clip-path="url(#frontHead)"/>
+<g id="portrait" opacity="0">
+ <image id="middle" x="680" y="140" width="320" height="280" href="blink.webp" clip-path="url(#middleHead)"/>
+ <image id="focused" x="680" y="140" width="320" height="280" href="down.webp" clip-path="url(#loweredHead)"/>
 </g>
 <g id="mouth" transform="translate(875 304) rotate(-15)">
  <g id="lips" opacity="0">
@@ -92,7 +95,8 @@ h1{top:7.8vw;left:0;font-size:7.2vw}
 </div>
 <h1>قصابی عمو فرید</h1>
 <div class="weights">وزن هر انتخاب</div>
-<div class="shelf"></div>
+<div class="shelf" aria-label="طبقات یخچال"></div>
+<div id="pager" hidden><button aria-label="صفحهٔ قبلی یخچال" id="prevPage">❯</button><span aria-live="polite"></span><button aria-label="صفحهٔ بعدی یخچال" id="nextPage">❮</button></div>
 <div id="bag"></div><div id="talk" role="status" hidden></div>
 <div id="summary"><button onclick="show('scale')">ترازو</button><button onclick="show('cart')">تابلوی خرید</button></div><section class="board"><h2><button>سبد خرید</button></h2><div id="items"></div>
 <div class="sum">وزن کل <b id="weight"></b></div><div class="sum">جمع کل <b id="total"></b></div></section>
@@ -109,7 +113,7 @@ let cart=JSON.parse(localStorage.farid||'[0,0,0,0]'),step=500,timer
 const sheet=i=>store.goods[i].id<4?'food.webp':'prepared.webp'
 const icon=i=>'<i style="background-image:url('+sheet(i)+');--pos:'+store.goods[i].id%2*100+'% '+Math.floor(store.goods[i].id%4/2)*100+'%"></i>'
 function talk(msg){
- speak(msg);const t=$('#talk'); t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2700)
+ const t=$('#talk'); t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2700)
 }
 function render(){
  localStorage.farid=JSON.stringify(cart)
@@ -126,4 +130,4 @@ for(const n of [250,500,1000]){
  $('.weights').append(btn)
 }
 const modal=$('dialog')
-</script><script src="face.js"></script><script src="motion.js"></script><script src="scene.js"></script></html>
+</script><script src="voice/levels.js"></script><script src="face.js"></script><script src="motion.js"></script><script src="scene.js"></script></html>
