@@ -1,0 +1,15 @@
+/*.jpg
+/*.mp4
+/*.zip
+/*.tgz
+/frames/
+/base.webp
+/stage.txt
+/check.py
+/motioncheck.py
+/capture.py
+.vercel/
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
