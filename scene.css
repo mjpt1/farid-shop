@@ -1,0 +1,40 @@
+.stage{position:absolute;left:0;top:0;width:100%;aspect-ratio:1672/941;background:url(counter.webp) center/100% 100%;overflow:hidden;pointer-events:none}
+.stage svg{width:100%;display:block}
+.hit{position:absolute;pointer-events:auto}
+#scale{left:65.8%;top:58%;width:12%;height:25%}
+#scale span,.readout{display:block;background:#142424;color:#a5ff8d;border-radius:6px;text-shadow:0 0 7px #51ee67;box-shadow:0 2px 0 #a66e34;padding:.15em .65em}
+#scale span{position:absolute;bottom:5%;width:56%;left:22%;font-size:1cqw}
+#hello{top:19%;left:44%;width:12%;height:20%;border-radius:50%}
+#openBag{left:27%;width:11%;top:59%;height:23%}
+#talk{z-index:3;pointer-events:none}
+.board{cursor:pointer}
+.board h2 button{width:100%}
+.readout{font-size:1.8em;margin:12px auto;width:65%}
+dialog[open]{animation:pop .22s}
+.scene{overflow:hidden}
+.product span:before{content:'+';display:inline-block;background:#ad2323;color:white;border-radius:50%;width:1.25em;line-height:1.25;margin-left:.25em}
+#bag{overflow:hidden;border-radius:20%;opacity:.76}
+#bag i{filter:drop-shadow(0 2px 2px #58140977) saturate(.85)}
+#summary{display:flex;gap:.5em;justify-content:center}
+#summary button{background:#50210f;border:1px solid #dfac6f;border-radius:10px;padding:.5em}
+#summary{display:none}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+.stage{width:210%;left:-55%}#scale span{font-size:2.2vw}
+#summary{display:flex}#talk{top:26vw}
+}
+@media(prefers-reduced-motion:reduce){#arm{animation:none}}
+#cat{width:16%;bottom:15.6%;left:10.6%;filter:drop-shadow(0 7px 4px #401605ab)}
+#cat img{display:block;width:100%;transform-origin:70% 95%;animation:breathe 3.7s infinite ease-in-out}
+@keyframes breathe{50%{transform:scale(1.006,1.043)}}
+#cat:focus-visible{outline:3px solid gold}
+#bag{pointer-events:none}
+#arm{transform-origin:645px 488px;transform:rotate(-6deg)}
+#cuts{filter:drop-shadow(0px 4px 3px #45130c77)}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+ #cat{left:55%;width:13%;bottom:11%}
+}
+@media(prefers-reduced-motion:reduce){#cat img{animation:none}}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+ .stage{clip-path:inset(0 0 11% 0)}
+ .weights{position:relative;z-index:1}
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصابی عمو فرید</title>
+<style>
+@font-face{font-family:v;src:url(package/files/vazirmatn-arabic-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#260f09;color:#ffefd3;font:600 16px v,Tahoma;display:grid;min-height:100svh;place-items:center}
+main{width:min(100%,184svh);container-type:inline-size}
+.scene{position:relative;aspect-ratio:1672/941;background:url(shop.webp) center/100% 100%;font-size:1.2cqw}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;transition:transform .17s,filter .17s}
+button:hover{filter:brightness(1.12);transform:translateY(-2px)}button:active{transform:scale(.96)}
+h1,.shelf,.board,.weights,#bag,#talk,.order{position:absolute}
+h1{top:6.6%;width:100%;font-size:3.42cqw;line-height:1.6;text-align:center;margin:0;color:#802015;text-shadow:0 2px #ffe6ad;font-weight:950}
+.shelf{left:9%;width:15.7%;top:23.4%;height:45%;display:grid;grid-template-rows:repeat(4,1fr)}
+.product{display:flex;direction:ltr;align-items:center;position:relative;color:#2d1b15}
+i{display:block;width:43%;aspect-ratio:1;background:url(food.webp) var(--pos)/200% 200%;filter:drop-shadow(0 3px 2px #31111766)}
+.product i{position:absolute;left:-4%;bottom:-3%;z-index:1}
+.product span{margin-left:auto;width:66%;background:#fff7e6;border:2px solid #d89e69;border-radius:.6em;direction:rtl;line-height:1.55;font-size:.99cqw;font-weight:900;padding:.27em 0;box-shadow:0 3px 5px #25375655}
+small{display:block;color:#92251b;font-size:.86em;font-weight:700}
+.board{top:24.6%;left:78%;width:18.3%;height:42%;display:flex;flex-direction:column;text-align:center;color:#fff9e9}
+h2{margin:0;font-size:1.52em;color:#ffd587;border-bottom:1px dashed #ffffff7a;padding-bottom:.25em}
+#items{flex:1;display:grid;align-content:center;gap:.45em;font-size:.94em}
+.line,.sum{display:flex;align-items:center;justify-content:space-between}
+.line button{border:1px solid #fff9;border-radius:50%;width:1.6em;height:1.6em;line-height:1}
+.sum{border-top:1px dashed #ffffff7a;padding:.46em 0;font-size:.92em}
+#total{color:#ffd587;font-size:1.24em}
+.order,.primary{background:linear-gradient(#cb392b,#92151a);border:2px solid #ffcf85;border-radius:.65em;box-shadow:0 4px 0 #54100c,0 6px 10px #21000066;color:#fff7dd;font-weight:850;padding:.55em 1em}
+.order{top:73.5%;left:77%;width:19%;font-size:1.45cqw}
+.weights{top:90.4%;width:56%;left:22%;display:flex;align-items:center;justify-content:center;gap:.8em;background:#39180def;border:2px solid #c57b3d;border-radius:1em;padding:.48em}
+.weights button{padding:.32em 1.3em;border:1px solid #d69a5b;border-radius:.6em;background:#602a17}
+.weights [aria-pressed=true]{background:#ffdc98;color:#56200e;box-shadow:inset 0 -3px #d39951}
+#bag{left:27.9%;bottom:18%;width:10%;height:14%;opacity:.84;pointer-events:none}
+#bag i{position:absolute;width:60%;bottom:0}
+#talk{top:29%;left:27%;width:16%;background:#fff6dd;color:#592612;padding:.7em;border-radius:1em;text-align:center;box-shadow:0 4px 10px #34000066;animation:pop .25s}
+#talk:after{content:"";position:absolute;right:-.8em;top:45%;border:.6em solid transparent;border-left-color:#fff6dd}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+dialog{width:min(94%,465px);background:#fff3d9;color:#462312;border:5px double #a66431;border-radius:20px;text-align:center;padding:24px}
+dialog::backdrop{background:#160603af;backdrop-filter:blur(5px)}
+dialog h2{color:#951e17;border-color:#aa7949}dialog .sum{border-color:#aa7949;margin:1em 0}
+dialog small{margin:1em 0}dialog button{margin:0 .4em}
+@media(max-width:760px) and (orientation:portrait), (max-width:600px){
+main{width:100%}.scene{aspect-ratio:auto;background-size:210% auto;background-position:50% 0;background-repeat:no-repeat;font-size:16px;padding:106vw 4vw 24px;display:flex;flex-direction:column;gap:14px}
+h1{top:7.8vw;left:0;font-size:7.2vw}
+#bag{top:80vw;bottom:auto;left:3%;width:21%;height:17vw}
+#talk{top:33vw;left:2%;width:33%;font-size:3vw}
+.weights,.shelf,.board,.order{position:static;width:100%;height:auto}
+.weights{font-size:3.4vw;gap:.45em;order:-1}.weights button{padding:.55em .8em}
+.shelf{grid-template:repeat(2,1fr)/1fr 1fr;gap:10px}
+.product{background:linear-gradient(#c3e9f5,#77b4cc);border-radius:12px;padding:8px 3px;min-height:21vw}
+.product span{font-size:3.1vw}.product i{left:-1%;bottom:3%}
+.board{background:#272322;border:6px ridge #ac6136;border-radius:10px;padding:12px}#items{padding:16px 0}.line button{width:2em;height:2em}.order{font-size:18px}
+}
+</style><link rel="stylesheet" href="scene.css">
+<main><div class="scene">
+<div class="stage">
+<svg viewBox="0 0 1672 941" aria-hidden="true">
+<defs>
+<clipPath id="sleeve"><path d="M584 472 Q600 411 651 395 Q716 355 764 360 L780 412 740 475 690 447 Q635 422 614 488 L614 516 Q590 497 584 472"/></clipPath>
+<clipPath id="hand"><path d="M612 486 Q608 456 656 440 Q679 431 703 463 L771 524 Q811 550 804 581 L928 610 918 662 841 670 785 658 798 593 Q786 627 765 611 Q750 619 741 606 Q731 613 721 598 L715 586 Q685 599 690 566 L720 562 703 545 Q618 535 612 486"/></clipPath>
+</defs>
+<image href="shop.webp" width="1672" height="941" clip-path="url(#sleeve)"/>
+<g id="cuts" direction="ltr"></g><g id="arm"><image href="shop.webp" width="1672" height="941" clip-path="url(#hand)"/></g>
+</svg>
+<button class="hit" id="cat" aria-label="نوازش گربه"><img src="cat.webp" alt="گربه نارنجی خوابیده"></button>
+<button class="hit" id="hello" aria-label="گفت‌وگو با عمو فرید"></button>
+<button class="hit" id="scale" aria-label="ترازو"><span></span></button>
+<button class="hit" id="openBag" aria-label="محتویات کیسه"></button>
+</div>
+<h1>قصابی عمو فرید</h1>
+<div class="weights">وزن هر انتخاب</div>
+<div class="shelf"></div>
+<div id="bag"></div><div id="talk" role="status" hidden></div>
+<div id="summary"><button onclick="show('scale')">ترازو</button><button onclick="show('cart')">تابلوی خرید</button></div><section class="board"><h2><button>سبد خرید</button></h2><div id="items"></div>
+<div class="sum">وزن کل <b id="weight"></b></div><div class="sum">جمع کل <b id="total"></b></div></section>
+<button class="order">ثبت سفارش</button>
+</div></main>
+<dialog><h2 id="title">فاکتور خرید</h2><div id="bill"></div><small>این سفارش آزمایشی است و برای فروشگاه ارسال نمی‌شود.</small><button class="primary">تأیید سفارش آزمایشی</button><button id="close">بازگشت</button></dialog>
+<script>
+const $=s=>document.querySelector(s), products=['راسته گوساله','دنده گوسفندی','چرخ‌کرده','سینه مرغ'], rates=[980000,1250000,760000,280000], num=n=>n.toLocaleString('fa-IR'), money=n=>num(n)+' تومان', grams=n=>n>=1000?num(n/1000)+' کیلو':num(n)+' گرم'
+let cart=JSON.parse(localStorage.farid||'[0,0,0,0]'),step=500,timer
+const icon=i=>'<i style="--pos:'+i%2*100+'% '+Math.floor(i/2)*100+'%"></i>'
+function talk(msg){
+ const t=$('#talk'); t.textContent=msg;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2700)
+}
+function render(){
+ localStorage.farid=JSON.stringify(cart)
+ const weight=cart.reduce((a,b)=>a+b),total=cart.reduce((a,b,i)=>a+b*rates[i]/1000,0)
+ $('#weight').textContent=grams(weight);$('#total').textContent=money(total)
+ $('#items').innerHTML=cart.map((n,i)=>n?'<div class="line"><button aria-label="افزایش '+products[i]+'" onclick="change('+i+',1)">+</button>'+products[i]+' '+grams(n)+'<button aria-label="کاهش '+products[i]+'" onclick="change('+i+',-1)">−</button></div>':'').join('')||'سبدت خالیه!<br>از یخچال انتخاب کن'
+ $('#bag').innerHTML=Array.from({length:Math.min(7,Math.ceil(weight/250))},(_,k)=>icon(cart.findIndex((n,i)=>cart.slice(0,i+1).reduce((a,b)=>a+b)>k*weight/Math.min(7,Math.ceil(weight/250))))).join('')
+ document.querySelectorAll('#bag i').forEach((el,k)=>{el.style.left=(k%2*40)+'%';el.style.bottom=k*9+'%'})
+ $('#scale span').textContent=grams(weight)
+}
+for(const n of [250,500,1000]){
+ const btn=document.createElement('button');btn.textContent=grams(n);btn.setAttribute('aria-pressed',step===n)
+ btn.onclick=()=>{step=n;$('.weights [aria-pressed=true]').setAttribute('aria-pressed',false);btn.setAttribute('aria-pressed',true)}
+ $('.weights').append(btn)
+}
+products.forEach((p,i)=>{
+ const btn=document.createElement('button');btn.className='product';btn.innerHTML=icon(i)+'<span>'+p+'<small>کیلویی '+num(rates[i])+'</small></span>';btn.onclick=()=>change(i,1);$('.shelf').append(btn)
+})
+const modal=$('dialog')
+</script><script src="motion.js"></script><script src="scene.js"></script></html>
